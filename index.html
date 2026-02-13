@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>Actuaciones Documentadas · IVASPE BS62</title>
+    <style>
+        /* === RESET Y FUENTES === */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #f0f5fa;
+            padding: 16px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            line-height: 1.5;
+        }
+        .container {
+            max-width: 950px;
+            width: 100%;
+            background: white;
+            border-radius: 36px 36px 28px 28px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            padding: 28px 22px;
+            border-top: 8px solid #2c6e9c;
+        }
+        /* === CABECERA === */
+        h1 {
+            font-size: 2.1rem;
+            font-weight: 700;
+            color: #1a4058;
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
+        }
+        .badge {
+            background: linear-gradient(145deg, #2c6e9c, #1e4f70);
+            color: white;
+            padding: 14px 22px;
+            border-radius: 60px;
+            font-size: 1.25rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 8px;
+            box-shadow: 0 6px 0 #0e2a3a;
+        }
+        .progreso-card {
+            background: #eaf1f7;
+            padding: 20px;
+            border-radius: 30px;
+            margin: 25px 0 20px;
+            border: 1px solid #c2d6e3;
+        }
+        .progreso-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            color: #1a4058;
+            margin-bottom: 10px;
+        }
+        .barra-fondo {
+            background: #cfdfe8;
+            height: 16px;
+            border-radius: 40px;
+            overflow: hidden;
+        }
+        .barra-llena {
+            background: #2b7a4b;
+            height: 16px;
+            width: 0%;
+            border-radius: 40px;
+            transition: width 0.35s;
+        }
+        /* === TARJETAS DE PREGUNTA === */
+        .question-box {
+            background: white;
+            border: 1.5px solid #d4e2ec;
+            border-radius: 28px;
+            padding: 24px 22px;
+            margin-bottom: 28px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.02);
+        }
+        .q-header {
+            display: flex;
+            align-items: baseline;
+            margin-bottom: 20px;
+            background: #e8f1f9;
+            padding: 12px 18px;
+            border-radius: 40px;
+        }
+        .q-num {
+            background: #2c6e9c;
+            color: white;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin-right: 18px;
+            flex-shrink: 0;
+        }
+        .q-text {
+            font-weight: 700;
+            font-size: 1.08rem;
+            color: #1a3a4a;
+        }
+        .opciones {
+            margin-left: 12px;
+        }
+        .opcion {
+            display: flex;
+            align-items: baseline;
+            background: #f9fcfd;
+            padding: 16px 20px;
+            margin-bottom: 12px;
+            border-radius: 22px;
+            border: 1.5px solid transparent;
+            transition: 0.15s;
+            cursor: pointer;
+        }
+        .opcion:hover {
+            background: #e1f0f7;
+            border-color: #8fb5cc;
+        }
+        .opcion.selected {
+            background: #d4eaff;
+            border: 2.2px solid #2c6e9c;
+        }
+        .opcion input[type="radio"] {
+            margin-right: 18px;
+            transform: scale(1.25);
+            accent-color: #2c6e9c;
+            flex-shrink: 0;
+        }
+        .option-text {
+            font-size: 1rem;
+            color: #1e3a47;
+            line-height: 1.45;
+        }
+        /* === BOTONES GRANDES TÁCTILES === */
+        .acciones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 40px 0 20px;
+        }
+        .btn {
+            border: none;
+            padding: 18px 25px;
+            border-radius: 100px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: white;
+            border: 2px solid transparent;
+            transition: 0.2s;
+            flex: 1 1 200px;
+            cursor: pointer;
+        }
+        .btn-corregir {
+            background: #1f8a5c;
+            color: white;
+            box-shadow: 0 7px 0 #0f5132;
+        }
+        .btn-corregir:active { transform: translateY(4px); box-shadow: 0 3px 0 #0f5132; }
+        .btn-revisar {
+            background: #2c6e9c;
+            color: white;
+            box-shadow: 0 7px 0 #1a4058;
+        }
+        .btn-revisar:active { transform: translateY(4px); box-shadow: 0 3px 0 #1a4058; }
+        .btn-reiniciar {
+            background: #bc3b2b;
+            color: white;
+            box-shadow: 0 7px 0 #75281e;
+        }
+        .btn-reiniciar:active { transform: translateY(4px); box-shadow: 0 3px 0 #75281e; }
+
+        /* === PANEL DE RESULTADOS === */
+        .resultados {
+            background: #fefdf6;
+            border-left: 12px solid #2c6e9c;
+            border-radius: 28px;
+            padding: 28px 22px;
+            margin-top: 30px;
+            display: none;
+        }
+        .puntuacion {
+            background: #2c6e9c;
+            color: white;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-weight: 700;
+        }
+        .puntuacion span {
+            font-size: 3.5rem;
+            line-height: 1;
+        }
+        .review-item {
+            background: white;
+            border-radius: 22px;
+            padding: 22px;
+            margin-top: 20px;
+            border-left: 8px solid;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.02);
+        }
+        .review-correct { border-left-color: #2b7a4b; background: #ebfff1; }
+        .review-incorrect { border-left-color: #c23b2b; background: #ffeceb; }
+        .review-unanswered { border-left-color: #d18a2c; background: #fff5e2; }
+        .correct { color: #1f8a5c; font-weight: 700; }
+        .incorrect { color: #bc3b2b; font-weight: 700; }
+        .unanswered { color: #b36b1e; font-weight: 700; }
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            color: #5e727c;
+            border-top: 1px solid #c2d1d9;
+            padding-top: 20px;
+            font-size: 0.95rem;
+        }
+        /* === MÓVIL EXTRA === */
+        @media (max-width: 550px) {
+            .container { padding: 20px 14px; }
+            .q-num { width: 40px; height: 40px; font-size: 1.25rem; }
+            .opcion { padding: 14px; }
+            .btn { font-size: 1rem; padding: 16px 20px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- CABECERA -->
+    <div style="text-align: center;">
+        <h1>📋 IVASPE 62</h1>
+        <div class="badge">ACTUACIONES DOCUMENTADAS · 23 PREGUNTAS</div>
+    </div>
+
+    <!-- BARRA DE PROGRESO -->
+    <div class="progreso-card">
+        <div class="progreso-header">
+            <span id="respondidas">0</span> / 23 contestadas
+            <span id="porcentaje">0%</span>
+        </div>
+        <div class="barra-fondo">
+            <div class="barra-llena" id="barraProgreso"></div>
+        </div>
+    </div>
+
+    <!-- CONTENEDOR DE PREGUNTAS (se genera con JS) -->
+    <div id="listaPreguntas"></div>
+
+    <!-- BOTONES PRINCIPALES -->
+    <div class="acciones">
+        <button class="btn btn-corregir" id="btnCorregir">✅ CORREGIR</button>
+        <button class="btn btn-revisar" id="btnRevisar">🔍 VER RESPUESTAS</button>
+        <button class="btn btn-reiniciar" id="btnReiniciar">🔄 REINICIAR</button>
+    </div>
+
+    <!-- PANEL DE RESULTADOS Y REVISIÓN -->
+    <div class="resultados" id="panelResultados">
+        <div class="puntuacion">
+            <span id="aciertosNum">0</span>
+            <span style="font-size:1.3rem;">/23</span>
+        </div>
+        <div id="revisionHTML"></div>
+    </div>
+
+    <footer>
+        <p>📌 Actuaciones Documentadas · 1er Parcial · Basado en negritas del documento oficial</p>
+    </footer>
+</div>
+
+<script>
+    // -------------------------------------------------------------
+    //  BASE DE DATOS: 23 PREGUNTAS DE ACTUACIONES DOCUMENTADAS (ADO)
+    //  RESPUESTA CORRECTA = LA QUE APARECE EN NEGRITA EN EL TEXTO
+    // -------------------------------------------------------------
+    const preguntas = [
+        {
+            id: "ADO1",
+            texto: "1. Con carácter general, el atestado policial tiene valor procesal de:",
+            opciones: [
+                "A. Denuncia",
+                "B. Dictamen pericial.",
+                "C. Prueba.",
+                "D. Diligencia secreta."
+            ],
+            correcta: "a"
+        },
+        {
+            id: "ADO2",
+            texto: "2. Indique cuál NO es un tipo de diligencia de las que conforman el atestado policial:",
+            opciones: [
+                "A. Diligencia de Inicio",
+                "B. Diligencia de finalización.",
+                "C. Diligencia de Inicio.",
+                "D. Diligencias de Investigación."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "ADO3",
+            texto: "3. En comparación con las diligencias, las actas:",
+            opciones: [
+                "A. Tienen vida dentro del cuerpo del atestado",
+                "B. Se ordenan cronológicamente dentro del cuerpo del atestado.",
+                "C. Tiene vida independiente del atestado, uniéndose posteriormente a este.",
+                "D. No existe ese tipo de documento"
+            ],
+            correcta: "c"
+        },
+        {
+            id: "ADO4",
+            texto: "4. POC, víctima de un delito de robo con violencia, se encuentra hospitalizado como consecuencia de la agresión sufrida, respecto a su toma de declaración como víctima:",
+            opciones: [
+                "A. Habrá que esperar que se le haya dado el alta y tomarle declaración en dependencias policiales.",
+                "B. Cabe la posibilidad de tomarle declaración en el propio hospital.",
+                "C. Ya será citado por el juzgado donde se le tomará declaración una vez reciba el alta Hospitalaria.",
+                "D. En todo caso le citará el M.F quien le tomará declaración."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "ADO5",
+            texto: "5. La comparecencia de un particular dejando constancia de su conocimiento sobre unos hechos presuntamente delictivos, constituye forma de inicio del atestado policial:",
+            opciones: [
+                "A. Si, en todo caso.",
+                "B. No, en ningún caso.",
+                "C. Salvo que los hechos fueran manifiestamente falsos o no constitutivos de delito.",
+                "D. Solo si la autoridad judicial autoriza a la PJ a redactar el atestado."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "ADO6",
+            texto: "6. ¿Qué orden usual en la comparecencia de funcionarios policiales se considera correcta a la hora de redactar un atestado con detenido y efectos intervenidos?",
+            opciones: [
+                "A. Comparecen, presentan al detenido, hacen entrega y manifiestan. (CO-PRE-HA-MA)",
+                "B. Presentan al detenido, manifiestan, comparecen y hacen entrega.",
+                "C. Manifiestan, presentan al detenido, hacen entrega y comparecen.",
+                "D. Presentan detenido, hacen entrega, manifiestan y comparecen."
+            ],
+            correcta: "a"
+        },
+        {
+            id: "ADO7",
+            texto: "7. Indique, en relación a la diligencia de remisión, ¿cuál de las siguientes opciones es incorrecta?",
+            opciones: [
+                "A. La última diligencia atestado",
+                "B. Contiene resumen atestado",
+                "C. Se mencionan los detenidos sólo si pasan a disposición judicial correcta (*los mencionamos siempre).",
+                "D. Refleja la fecha y hora de terminación del atestado"
+            ],
+            correcta: "c"
+        },
+        {
+            id: "ADO8",
+            texto: "8. ¿Dónde sería más correcto anotar una llamada telefónica relacionada con la actividad policial?",
+            opciones: [
+                "A. En cualquier cuaderno",
+                "B. Basta con hacerlo en alguna hoja de papel suelta",
+                "C. En un post-it",
+                "D. En el libro de registro de telefonemas"
+            ],
+            correcta: "d"
+        },
+        {
+            id: "ADO9",
+            texto: "9. Durante la redacción de un atestado al producirse cambio de turno, ¿mediante qué dos diligencias se relevan al instructor y secretarios salientes y entrantes?",
+            opciones: [
+                "A. Diligencia inicial de exposición de los hechos y diligencia de remisión.",
+                "B. Diligencia de relevo saliente y diligencia de relevo entrante.",
+                "C. Diligencia de Traspaso y Diligencia de aceptación.",
+                "D. Diligencia de telefonema y acta de llamada telefónica."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "ADO10",
+            texto: "10. Una de las características del formulario del plan nacional de identificación de detenidos es:",
+            opciones: [
+                "A. Las Hojas amarillas corresponden a la reseña de mayores de edad. (Azul pitufo → niños)",
+                "B. Las Hojas azules corresponden a la reseña de mayores de edad.",
+                "C. Las Hojas amarillas corresponden a la reseña de menores de edad.",
+                "D. Las Hojas rojas corresponden a los MENAS."
+            ],
+            correcta: "a"
+        },
+        {
+            id: "ADO11",
+            texto: "11. En caso de que un instructor firme una diligencia ¿dónde lo hará?:",
+            opciones: [
+                "A. En la Parte superior derecha de la diligencia.",
+                "B. En la Parte inferior izquierda de la diligencia.",
+                "C. En la Parte superior central de la diligencia.",
+                "D. En la Parte inferior central de la diligencia."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "ADO12",
+            texto: "12. Citado un testigo en tiempo y forma para declarar en dependencias policiales:",
+            opciones: [
+                "A. Tiene obligación de comparecer, aunque puede negarse a declarar.",
+                "B. Tiene obligación de declarar.",
+                "C. No tiene obligación de comparecer ante la policía.",
+                "D. Tiene obligación de comparecer en dependencias policiales citado por la PJ con relación a juicios rápidos por determinados delitos y delitos leves."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "ADO13",
+            texto: "13. El reconocimiento fotográfico en un atestado, tiene valor procesal de:",
+            opciones: [
+                "A. Denuncia",
+                "B. Al tratarse de un dictamen técnico, se trata de un dictamen pericial.",
+                "C. Prueba",
+                "D. Carece de valor"
+            ],
+            correcta: "c"
+        },
+        {
+            id: "ADO14",
+            texto: "14. El acta de reconocimiento fotográfico:",
+            opciones: [
+                "A. Viene regulada exhaustiva en la LECrim.",
+                "B. Es suficiente para destruir la presunción de inocencia.",
+                "C. Además de la firma del testigo sobre la fotografía reconocida, se extenderá una diligencia de trámite en la que se identificará plenamente la persona cuya fotografía ha sido reconocida.",
+                "D. Queda plasmada en diligencia inicial."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "ADO15",
+            texto: "15. ¿La declaración del detenido por delito, ha de prestarse en presencia de abogado?",
+            opciones: [
+                "A. Si, siempre.",
+                "B. Solo si el detenido manifiesta que quiere prestarla acompañado de abogado.",
+                "C. No, solo en ciertos casos especificados en la ley.",
+                "D. Siempre, excepto en los delitos contra la seguridad vial si el detenido renuncia a la asistencia letrada."
+            ],
+            correcta: "d"
+        },
+        {
+            id: "ADO16",
+            texto: "16. ¿Cuál es el plazo que dispone un juez en un procedimiento de habeas corpus, a contar desde su inicio?",
+            opciones: [
+                "A. Tiempo mínimo imprescindible",
+                "B. 24 horas",
+                "C. 48 horas",
+                "D. 72 horas"
+            ],
+            correcta: "b"
+        },
+        {
+            id: "ADO17",
+            texto: "17. ¿Qué ley regula en el ordenamiento jurídico español el procedimiento de Habeas Corpus?",
+            opciones: [
+                "A. Ley Orgánica 6/84, de 24 de mayo.",
+                "B. Ley 6/84, de 24 de octubre.",
+                "C. Ley Orgánica 6/84, de 24 de abril.",
+                "D. Ley 6/84, de 24 de enero."
+            ],
+            correcta: "a"
+        },
+        {
+            id: "ADO18",
+            texto: "18. Una patrulla de PL procede a la detención de XXX por robo con violencia en Gandía al encontrarse cerrada la comisaría del CNP, trasladan a Alzira para realizar el atestado correspondiente. Estando en calabozos el detenido solicita habeas corpus por detención ilegal, ¿Ante qué autoridad judicial se presentará el HB Corpus?",
+            opciones: [
+                "A. Ante el Juez instrucción Gandía donde se produjo la detención.",
+                "B. Ante el Juez de instrucción del lugar donde se hayan tenido las últimas noticias sobre el paradero del detenido.",
+                "C. Ante el Juez de Instrucción en funciones de guardia de Alzira.",
+                "D. Ante el Juez de Instrucción que corresponda al Domicilio de la víctima."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "ADO19",
+            texto: "19. Según la LO reguladora del Habeas Corpus, se consideran ilegalmente detenidos:",
+            opciones: [
+                "A. Los que lo fueran sin que concurran los presupuestos legales.",
+                "B. Los que lo estén por plazo superior señalado en las leyes si transcurrido este plazo no sean puesto en libertad o ante A.J.",
+                "C. Los privados de libertad a los que no se respeten sus derechos constitucionales.",
+                "D. Todas las opciones son correctas."
+            ],
+            correcta: "d"
+        },
+        {
+            id: "ADO20",
+            texto: "20. ¿Qué significan las siglas JIDL?",
+            opciones: [
+                "A. Juzgado de Instrucción de delitos leves.",
+                "B. Juzgado de Instrucción de delitos leves.",
+                "C. Juicio inmediato sin detenido.",
+                "D. Juicio inmediato de delitos leves."
+            ],
+            correcta: "d"
+        },
+        {
+            id: "ADO21",
+            texto: "21. El Atestado policial en el procedimiento de juicios rápidos será:",
+            opciones: [
+                "A. Sencillo y completo.",
+                "B. Complejo y completo.",
+                "C. Completo y complicado."
+            ],
+            correcta: "a"
+        },
+        {
+            id: "ADO22",
+            texto: "22. Para tramitar un delito por el procedimiento de enjuiciamiento juicios rápido es imprescindible que la pena privación de libertad prevista para aquél no exceda de:",
+            opciones: [
+                "A. 5 años",
+                "B. 6 años",
+                "C. 10 años",
+                "D. No existe límite temporal respecto a ese tipo de pena."
+            ],
+            correcta: "a"
+        },
+        {
+            id: "ADO23",
+            texto: "23. En el enjuiciamiento inmediato de delitos leves, en caso de que las partes implicadas no dispongan de teléfono y una dirección de correo electrónico que facilitar a los agentes actuantes, a los efectos de recibir las pertinentes notificaciones:",
+            opciones: [
+                "A. Dado que están obligados a ello, se les apercibirá y advertirá de la posible comisión de un delito de obstrucción a la justicia.",
+                "B. Las notificaciones se les remitirán por correo ordinario al domicilio que faciliten.",
+                "C. Se dará cuenta al Juez de Guardia para que disponga lo que estime pertinente.",
+                "D. La opción C es correcta, notificándolo, además al Ministerio Fiscal."
+            ],
+            correcta: "b"
+        }
+    ];
+
+    // -------------------------------
+    //  LÓGICA DE LA APLICACIÓN
+    // -------------------------------
+    const totalPreg = preguntas.length;
+    let respuestasUsuario = {};
+
+    // Inicializa respuestas a null
+    function inicializarRespuestas() {
+        preguntas.forEach(p => respuestasUsuario[p.id] = null);
+    }
+    inicializarRespuestas();
+
+    // Renderiza todas las preguntas en el DOM
+    function renderPreguntas() {
+        const contenedor = document.getElementById('listaPreguntas');
+        contenedor.innerHTML = '';
+
+        preguntas.forEach((p, idx) => {
+            const divQ = document.createElement('div');
+            divQ.className = 'question-box';
+
+            // Cabecera con número
+            const header = document.createElement('div');
+            header.className = 'q-header';
+            header.innerHTML = `<span class="q-num">${idx+1}</span>
+                                <span class="q-text">${p.texto}</span>`;
+            divQ.appendChild(header);
+
+            // Opciones
+            const opcionesDiv = document.createElement('div');
+            opcionesDiv.className = 'opciones';
+
+            p.opciones.forEach((opt, optIndex) => {
+                const letra = String.fromCharCode(97 + optIndex); // a,b,c,d
+                const optDiv = document.createElement('div');
+                optDiv.className = 'opcion';
+                optDiv.id = `opc-${p.id}-${letra}`;
+
+                const label = document.createElement('label');
+                label.style.display = 'flex';
+                label.style.width = '100%';
+                label.style.alignItems = 'flex-start';
+
+                const radio = document.createElement('input');
+                radio.type = 'radio';
+                radio.name = p.id;
+                radio.value = letra;
+                radio.dataset.preguntaId = p.id;
+
+                const spanOpt = document.createElement('span');
+                spanOpt.className = 'option-text';
+                spanOpt.innerText = opt;
+
+                label.appendChild(radio);
+                label.appendChild(spanOpt);
+                optDiv.appendChild(label);
+                opcionesDiv.appendChild(optDiv);
+            });
+            divQ.appendChild(opcionesDiv);
+            contenedor.appendChild(divQ);
+        });
+    }
+
+    // Actualiza barra de progreso
+    function actualizarProgreso() {
+        let contestadas = Object.values(respuestasUsuario).filter(r => r !== null).length;
+        let porcent = (contestadas / totalPreg) * 100;
+        document.getElementById('respondidas').innerText = contestadas;
+        document.getElementById('porcentaje').innerText = Math.round(porcent) + '%';
+        document.getElementById('barraProgreso').style.width = porcent + '%';
+    }
+
+    // Escucha cambios en los radios
+    function escucharRadios() {
+        document.addEventListener('change', function(e) {
+            if (e.target.type === 'radio') {
+                const pregId = e.target.dataset.preguntaId;
+                const valor = e.target.value;
+                respuestasUsuario[pregId] = valor;
+
+                // Quitar clase 'selected' de todas las opciones de esta pregunta
+                document.querySelectorAll(`input[name="${pregId}"]`).forEach(input => {
+                    const padre = input.closest('.opcion');
+                    if (padre) padre.classList.remove('selected');
+                });
+                // Añadir clase a la opción seleccionada
+                const opcionSel = e.target.closest('.opcion');
+                if (opcionSel) opcionSel.classList.add('selected');
+
+                actualizarProgreso();
+            }
+        });
+    }
+
+    // Corregir: calcula aciertos
+    function corregirExamen() {
+        let aciertos = 0, fallos = 0, nulas = 0;
+        preguntas.forEach(p => {
+            const userResp = respuestasUsuario[p.id];
+            if (!userResp) nulas++;
+            else if (userResp === p.correcta) aciertos++;
+            else fallos++;
+        });
+        return { aciertos, fallos, nulas };
+    }
+
+    // Muestra resultados y revisión detallada
+    function mostrarResultados() {
+        const res = corregirExamen();
+        document.getElementById('aciertosNum').innerText = res.aciertos;
+        document.getElementById('panelResultados').style.display = 'block';
+
+        let htmlRevision = '<h3 style="margin-bottom:16px;color:#1a4058;">📋 REVISIÓN DETALLADA</h3>';
+        preguntas.forEach((p, idx) => {
+            const user = respuestasUsuario[p.id];
+            const esCorrecto = user === p.correcta;
+            let claseEstado = 'review-unanswered';
+            let textoEstado = '⏳ Sin responder';
+            if (user) {
+                if (esCorrecto) { claseEstado = 'review-correct'; textoEstado = '✅ Correcta'; }
+                else { claseEstado = 'review-incorrect'; textoEstado = '❌ Incorrecta'; }
+            }
+            // texto de la respuesta correcta
+            const idxCorrecta = p.correcta.charCodeAt(0) - 97;
+            const textCorrecto = p.opciones[idxCorrecta] || '';
+
+            // texto del usuario
+            let textUsuario = 'No respondida';
+            if (user) {
+                const idxUser = user.charCodeAt(0) - 97;
+                textUsuario = p.opciones[idxUser] || user;
+            }
+
+            htmlRevision += `<div class="review-item ${claseEstado}">
+                <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap;">
+                    <strong style="font-size:1.05rem;">${idx+1}. ${p.texto}</strong>
+                    <span style="font-weight:700;">${textoEstado}</span>
+                </div>
+                <div style="margin-top:12px; padding-left:6px;">
+                    <div><span style="font-weight:600;">Tu respuesta:</span> ${textUsuario}</div>
+                    <div><span style="font-weight:600; color:#2c6e9c;">Correcta:</span> ${textCorrecto}</div>
+                </div>
+            </div>`;
+        });
+        document.getElementById('revisionHTML').innerHTML = htmlRevision;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Reiniciar todo
+    function reiniciarExamen() {
+        inicializarRespuestas();
+        document.querySelectorAll('input[type="radio"]').forEach(r => {
+            r.checked = false;
+            const optPadre = r.closest('.opcion');
+            if (optPadre) optPadre.classList.remove('selected');
+        });
+        document.getElementById('panelResultados').style.display = 'none';
+        actualizarProgreso();
+    }
+
+    // Modo revisión (ver respuestas correctas marcadas)
+    function modoRevision() {
+        mostrarResultados();
+    }
+
+    // INICIALIZAR
+    function iniciarApp() {
+        renderPreguntas();
+        escucharRadios();
+        actualizarProgreso();
+
+        document.getElementById('btnCorregir').addEventListener('click', mostrarResultados);
+        document.getElementById('btnReiniciar').addEventListener('click', reiniciarExamen);
+        document.getElementById('btnRevisar').addEventListener('click', modoRevision);
+    }
+
+    window.addEventListener('DOMContentLoaded', iniciarApp);
+</script>
+</body>
+</html>
